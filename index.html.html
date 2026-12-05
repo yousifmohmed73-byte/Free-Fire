@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALASTORA STORE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#090d1c;color:white;
+}
+header{
+background:#121a32;padding:20px;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #35436a;
+}
+.logo{font-size:22px;font-weight:900;color:#00eaff}
+.page{display:none;max-width:850px;margin:auto;padding:25px 16px}
+.page.active{display:block;animation:show .4s ease}
+@keyframes show{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+.hero{
+text-align:center;padding:45px 15px;
+background:radial-gradient(circle at top,#442078,#10142b 65%);
+border-radius:22px;margin-bottom:25px;
+}
+.hero h1{font-size:30px;color:#00eaff;margin-bottom:12px}
+.hero p{color:#c7cce4;line-height:2}
+h2{color:#00eaff;margin:20px 0}
+.games{
+display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.game{
+background:#171f3c;border:1px solid #37446b;
+padding:20px 10px;border-radius:17px;text-align:center;
+cursor:pointer;transition:.25s;
+}
+.game:hover{border-color:#00eaff;transform:translateY(-3px)}
+.game span{display:block;font-size:32px;margin-bottom:8px}
+.game b{font-size:14px}
+.card{
+background:#151c35;border:1px solid #35436a;
+padding:23px;border-radius:20px;margin-top:20px;
+}
+.card h2{margin-top:0}
+label{display:block;margin:17px 0 8px;color:#d9e0ff;font-size:14px}
+input,select,textarea{
+width:100%;padding:14px;border-radius:11px;
+border:1px solid #3b4b76;background:#090f22;
+color:white;font-size:15px;outline:none;
+}
+input:focus,select:focus{border-color:#00eaff}
+button{
+font-size:15px;font-weight:bold;cursor:pointer;
+font-family:inherit;border:0;border-radius:12px;
+}
+.mainbtn{
+width:100%;padding:16px;margin-top:20px;
+color:white;background:linear-gradient(90deg,#00cfff,#8045ef,#e83dbd);
+}
+.back{
+background:#293657;color:white;padding:11px 20px;
+margin-bottom:15px;
+}
+.account{background:linear-gradient(135deg,#34204e,#172747)}
+footer{text-align:center;padding:25px;color:#929cbf;font-size:13px}
+@media(min-width:600px){
+.games{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">♛ ALASTORA</div>
+<div>الأسطورة ستور 🎮</div>
+</header>
+
+<!-- الصفحة الرئيسية -->
+<section id="home" class="page active">
+
+<div class="hero">
+<h1>أهلاً بك في الأسطورة ستور</h1>
+<p>كل الألعاب والشحن والحسابات في مكان واحد</p>
+<p>اختار لعبتك وابدأ طلبك الآن ⚡</p>
+</div>
+
+<h2>🎮 اختر اللعبة</h2>
+<div class="games" id="games"></div>
+
+<div class="card account">
+<h2>🔥 شراء حسابات فري فاير</h2>
+<p style="color:#cbd5ff;line-height:2">
+اكتشف الحسابات المميزة واطلب الحساب الذي يناسبك.
+</p>
+<button class="mainbtn" onclick="openAccounts()">
+انتقل إلى قسم الحسابات
+</button>
+</div>
+
+</section>
+
+<!-- صفحة الشحن -->
+<section id="charge" class="page">
+
+<button class="back" onclick="goHome()">← رجوع للألعاب</button>
+
+<div class="card">
+<h2 id="gameTitle">شحن اللعبة</h2>
+<p id="gameDescription" style="color:#aab7dc;margin-bottom:20px">
+أدخل بيانات الشحن
+</p>
+
+<form id="chargeForm">
+
+<label id="idTitle">أيدي اللاعب</label>
+<input id="playerId" required placeholder="اكتب الأيدي هنا">
+
+<label id="amountTitle">اختر عدد الجواهر</label>
+<select id="amount" required></select>
+
+<label>عدد الباقات المطلوبة</label>
+<input type="number" id="count" min="1" max="100" value="1" required>
+
+<label>ملاحظات إضافية</label>
+<textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية"></textarea>
+
+<button class="mainbtn" type="submit">
+🟢 إرسال طلب الشحن عبر واتساب
+</button>
+
+</form>
+</div>
+</section>
+
+<!-- صفحة الحسابات -->
+<section id="accounts" class="page">
+
+<button class="back" onclick="goHome()">← رجوع للرئيسية</button>
+
+<div class="card account">
+<h2>🔥 شراء حسابات فري فاير</h2>
+
+<form id="accountForm">
+
+<label>نوع الحساب</label>
+<select id="accountType" required>
+<option value="">اختر نوع الحساب</option>
+<option>حساب عادي</option>
+<option>حساب مطور</option>
+<option>حساب سكنات نادرة</option>
+<option>حساب رقصات</option>
+<option>حساب مستوى مرتفع</option>
+<option>حساب مميز ونادر</option>
+</select>
+
+<label>الميزانية بالجنيه</label>
+<input type="number" id="budget" placeholder="ميزانيتك">
+
+<label>مواصفات الحساب</label>
+<textarea id="details" rows="4" placeholder="اكتب مواصفات الحساب"></textarea>
+
+<button class="mainbtn" type="submit">
+🛒 اطلب حسابك الآن
+</button>
+
+</form>
+</div>
+</section>
+
+<footer>
+♛ ALASTORA STORE<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+const whatsapp="201115203590";
+
+const games=[
+{name:"فري فاير",icon:"🔥",id:"أيدي فري فاير",currency:"عدد الجواهر",
+packs:["100 جوهرة","210 جوهرة","310 جوهرة","520 جوهرة","1060 جوهرة","2180 جوهرة","5600 جوهرة"]},
+
+{name:"ببجي موبايل",icon:"🎯",id:"أيدي ببجي",currency:"عدد الشدات",
+packs:["60 شدة","120 شدة","325 شدة","660 شدة","1800 شدة","3850 شدة","8100 شدة"]},
+
+{name:"كول أوف ديوتي",icon:"💥",id:"أيدي اللاعب",currency:"عدد CP",
+packs:["80 CP","160 CP","400 CP","800 CP","2000 CP"]},
+
+{name:"موبايل ليجند",icon:"⚔️",id:"أيدي اللاعب",currency:"عدد الماسات",
+packs:["50 ماسة","100 ماسة","250 ماسة","500 ماسة","1000 ماسة"]},
+
+{name:"روبلوكس",icon:"🧱",id:"اسم المستخدم",currency:"عدد Robux",
+packs:["80 Robux","160 Robux","400 Robux","800 Robux"]},
+
+{name:"فورتنايت",icon:"🌀",id:"Epic ID",currency:"عدد V-Bucks",
+packs:["1000 V-Bucks","2800 V-Bucks","5000 V-Bucks"]},
+
+{name:"إي فوتبول PES",icon:"⚽",id:"أيدي اللاعب",currency:"عدد الكوينز",
+packs:["100 كوينز","300 كوينز","550 كوينز","1040 كوينز","2130 كوينز"]},
+
+{name:"FC Mobile",icon:"🏆",id:"أيدي اللاعب",currency:"عدد النقاط",
+packs:["100 نقطة","500 نقطة","1000 نقطة","2000 نقطة"]},
+
+{name:"كلاش أوف كلانس",icon:"🏰",id:"أيدي اللاعب",currency:"عدد الجواهر",
+packs:["80 جوهرة","500 جوهرة","1200 جوهرة","2500 جوهرة"]},
+
+{name:"كلاش رويال",icon:"👑",id:"أيدي اللاعب",currency:"عدد الجواهر",
+packs:["80 جوهرة","500 جوهرة","1200 جوهرة","2500 جوهرة"]},
+
+{name:"براول ستارز",icon:"⭐",id:"أيدي اللاعب",currency:"عدد الجواهر",
+packs:["30 جوهرة","80 جوهرة","170 جوهرة","360 جوهرة"]},
+
+{name:"ستامبل جايز",icon:"🏃",id:"أيدي اللاعب",currency:"عدد الجواهر",
+packs:["250 جوهرة","800 جوهرة","1600 جوهرة","5000 جوهرة"]},
+
+{name:"بلود سترايك",icon:"🎖️",id:"أيدي اللاعب",currency:"الباقة",
+packs:["باقة صغيرة","باقة متوسطة","باقة كبيرة"]},
+
+{name:"دلتا فورس",icon:"🪖",id:"أيدي اللاعب",currency:"الباقة",
+packs:["باقة صغيرة","باقة متوسطة","باقة كبيرة"]},
+
+{name:"جينشن إمباكت",icon:"✨",id:"UID",currency:"عدد الكريستالات",
+packs:["60 كريستالة","300 كريستالة","980 كريستالة","1980 كريستالة"]},
+
+{name:"هونكاي ستار ريل",icon:"🚀",id:"UID",currency:"عدد الكريستالات",
+packs:["60 كريستالة","300 كريستالة","980 كريستالة"]},
+
+{name:"ليج أوف ليجندز",icon:"🛡️",id:"Riot ID",currency:"الباقة",
+packs:["باقة صغيرة","باقة متوسطة","باقة كبيرة"]},
+
+{name:"فالورانت",icon:"🎮",id:"Riot ID",currency:"عدد VP",
+packs:["475 VP","1000 VP","2050 VP","3650 VP","5350 VP"]},
+
+{name:"بلايستيشن",icon:"🕹️",id:"معرف الحساب",currency:"قيمة المحفظة",
+packs:["5 دولار","10 دولار","20 دولار","50 دولار"]},
+
+{name:"إكس بوكس",icon:"🎮",id:"معرف الحساب",currency:"قيمة الرصيد",
+packs:["5 دولار","10 دولار","20 دولار","50 دولار"]},
+
+{name:"ستيم",icon:"💻",id:"معرف الحساب",currency:"قيمة المحفظة",
+packs:["5 دولار","10 دولار","20 دولار","50 دولار"]}
+];
+
+let selected=null;
+
+const gamesBox=document.getElementById("games");
+
+games.forEach((game,index)=>{
+const div=document.createElement("div");
+div.className="game";
+div.innerHTML=`<span>${game.icon}</span><b>${game.name}</b>`;
+div.onclick=()=>openCharge(index);
+gamesBox.appendChild(div);
+});
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){showPage("home")}
+
+function openCharge(index){
+selected=games[index];
+
+document.getElementById("gameTitle").innerText="شحن "+selected.name;
+document.getElementById("gameDescription").innerText="أكمل بياناتك لتقديم طلب الشحن";
+document.getElementById("idTitle").innerText=selected.id;
+document.getElementById("playerId").placeholder="اكتب "+selected.id;
+document.getElementById("amountTitle").innerText=selected.currency;
+
+const amount=document.getElementById("amount");
+amount.innerHTML='<option value="">اختر الكمية المطلوبة</option>';
+
+selected.packs.forEach(pack=>{
+const option=document.createElement("option");
+option.value=pack;
+option.textContent=pack;
+amount.appendChild(option);
+});
+
+document.getElementById("chargeForm").reset();
+document.getElementById("gameTitle").innerText="شحن "+selected.name;
+showPage("charge");
+}
+
+function openAccounts(){showPage("accounts")}
+
+document.getElementById("chargeForm").onsubmit=function(e){
+e.preventDefault();
+
+const id=document.getElementById("playerId").value;
+const amount=document.getElementById("amount").value;
+const count=document.getElementById("count").value;
+const notes=document.getElementById("notes").value;
+
+const msg=`🔥 طلب شحن جديد - ALASTORA STORE
+
+🎮 اللعبة: ${selected.name}
+🆔 الأيدي: ${id}
+💎 الكمية: ${amount}
+🔢 عدد الباقات: ${count}
+📝 ملاحظات: ${notes||"لا يوجد"}`;
+
+window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+};
+
+document.getElementById("accountForm").onsubmit=function(e){
+e.preventDefault();
+
+const msg=`🔥 طلب شراء حساب فري فاير
+
+🎮 النوع: ${document.getElementById("accountType").value}
+💰 الميزانية: ${document.getElementById("budget").value||"غير محددة"}
+📝 المواصفات: ${document.getElementById("details").value||"لا يوجد"}
+
+♛ ALASTORA STORE`;
+
+window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+};
+</script>
+</body>
+</html>
